@@ -5,6 +5,7 @@
 **A clean, responsive personal portfolio built with Next.js, TypeScript, and handcrafted custom CSS ? showcasing projects, skills, and contact in a fast, production-ready single-page experience.**
 
 [![CI](https://github.com/Sohail-AI-Architect/portfolio_custom_css/actions/workflows/ci.yml/badge.svg)](https://github.com/Sohail-AI-Architect/portfolio_custom_css/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?logo=vercel&logoColor=white)](https://portfolio-custom-css-topaz-eta.vercel.app/)
 [![Next.js 14](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Custom CSS](https://img.shields.io/badge/Styling-Custom_CSS-1572B6?logo=css3&logoColor=white)](src/app/styles)
@@ -19,6 +20,12 @@
 ## Overview
 
 This repository contains a personal portfolio website for **Sohail Nawaz (AI Architect & Full-Stack Developer)**. It is built with the Next.js App Router and styled entirely with custom CSS (no UI framework), focusing on clear presentation, responsive layout, and maintainable component structure.
+
+## Live Preview
+
+<div align="center">
+  <img src="docs/screenshots/portfolio-live-home.png" alt="Portfolio live home screenshot" width="100%" />
+</div>
 
 ## Features
 
@@ -114,7 +121,7 @@ This project is optimized for **Vercel** (recommended for Next.js).
 2. Use the default Next.js build settings (`npm run build`).
 3. Deploy and set the production URL in the GitHub repository About section.
 
-> No fake/live URL is hardcoded in this README. Add the real Vercel URL after deployment.
+**Live production URL:** https://portfolio-custom-css-topaz-eta.vercel.app/
 
 ## License & Author
 
