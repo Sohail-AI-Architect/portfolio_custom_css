@@ -1,46 +1,57 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Image from "next/image";
-import '../app/styles/card.css';
+import "../app/styles/card.css";
 
-interface propsType {
+interface PropsType {
   title: string;
   desc: string;
   img: string;
   tags: string[];
 }
 
-const Card: React.FC<propsType> = ({ title, desc, img, tags }) => {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    // Check window width on client side
-    setIsMobile(window.innerWidth < 640);
-  }, []);
-
+const Card: React.FC<PropsType> = ({ title, desc, img, tags }) => {
   return (
-    <div className={`card ${isMobile ? '' : 'card-sm'}`} data-aos="zoom-in-up">
-      <div>
+    <article className="card" data-aos="fade-up">
+      <div className="card-image-wrap">
         <Image
-          className={`card-image ${isMobile ? '' : 'card-image-sm'}`}
+          className="card-image"
           src={img}
-          width={350}
-          height={350}
+          width={600}
+          height={420}
           alt={title}
         />
+        <div className="card-overlay">
+          <a
+            className="card-overlay-btn"
+            href="https://github.com/Sohail-AI-Architect?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Live / Repos
+          </a>
+          <a
+            className="card-overlay-btn card-overlay-btn-secondary"
+            href="https://github.com/Sohail-AI-Architect"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Code / GitHub
+          </a>
+        </div>
       </div>
 
       <div className="card-content">
-        <div className="card-title">{title}</div>
-        <div>{desc}</div>
-        <div>
+        <h3 className="card-title">{title}</h3>
+        <p className="card-desc">{desc}</p>
+        <div className="card-tags-wrap">
           {tags.map((el) => (
-            <div className="card-tags" key={el}>
+            <span className="card-tag" key={el}>
               {el}
-            </div>
+            </span>
           ))}
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

@@ -1,10 +1,11 @@
 /* styles/footer.css */
 .footer {
   margin-top: 4rem;
-  padding: 1.5rem;
+  padding: 1.5rem 1rem;
   text-align: center;
-  background-color: #08e95e;
-  color: #062b14;
+  background: rgba(8, 13, 24, 0.7);
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  color: #cbd5e1;
   font-size: 1rem;
   font-weight: 500;
 }
@@ -13,12 +14,5 @@
   .footer {
     padding: 1rem;
     font-size: 0.875rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .footer {
-    padding: 1.5rem;
-    font-size: 1.125rem;
   }
 }

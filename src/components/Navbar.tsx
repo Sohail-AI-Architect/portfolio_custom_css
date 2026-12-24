@@ -1,64 +1,65 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
-import '../app/styles/navbar.css';
+import "../app/styles/navbar.css";
+
+const navItems = [
+  { href: "#hero", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
+  { href: "#contact", label: "Contact" },
+];
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <div className="navbar-container">
+    <div className={`navbar-container ${scrolled ? "navbar-container-scrolled" : ""}`}>
       <div className="navbar">
-        <div className="navbar-brand">Sohail</div>
+        <a className="navbar-brand" href="#hero" aria-label="Sohail Nawaz home">
+          <span className="navbar-brand-dot" aria-hidden="true"></span>
+          Sohail Nawaz
+        </a>
 
-        {/* Large Screen Navbar Links */}
-        <ul className={`navbar-links ${isMenuOpen ? 'open' : ''}`}>
-          <li className="navbar-link">
-            <a href="#hero">Home</a>
-          </li>
-          <li className="navbar-link">
-            <a href="#about">About</a>
-          </li>
-          <li className="navbar-link">
-            <a href="#projects">Projects</a>
-          </li>
-          <li className="navbar-link">
-            <a href="#skills">Skills</a>
-          </li>
-          <li className="navbar-link">
-            <a href="#contact">Contact</a>
-          </li>
+        <ul className={`navbar-links ${isMenuOpen ? "open" : ""}`}>
+          {navItems.map((item) => (
+            <li className="navbar-link" key={item.href}>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))}
         </ul>
 
-        {/* Hamburger Menu Icon */}
-        <div className="navbar-menu-icon" onClick={toggleMenu}>
-          {isMenuOpen ? <AiOutlineClose size={30} /> : <AiOutlineMenu size={30} />}
-        </div>
+        <button
+          className="navbar-menu-icon"
+          onClick={() => setIsMenuOpen((v) => !v)}
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-nav"
+          type="button"
+        >
+          {isMenuOpen ? <AiOutlineClose size={28} /> : <AiOutlineMenu size={28} />}
+        </button>
       </div>
 
-      {/* Mobile Menu Dropdown */}
-      {isMenuOpen && (
-        <ul className={`navbar-menu ${isMenuOpen ? 'open' : ''}`}>
-          <li className="navbar-link">
-            <a href="#hero" onClick={toggleMenu}>Home</a>
+      <ul id="mobile-nav" className={`navbar-menu ${isMenuOpen ? "open" : ""}`}>
+        {navItems.map((item) => (
+          <li className="navbar-link" key={item.href}>
+            <a href={item.href} onClick={closeMenu}>
+              {item.label}
+            </a>
           </li>
-          <li className="navbar-link">
-            <a href="#about" onClick={toggleMenu}>About</a>
-          </li>
-          <li className="navbar-link">
-            <a href="#projects" onClick={toggleMenu}>Projects</a>
-          </li>
-          <li className="navbar-link">
-            <a href="#skills" onClick={toggleMenu}>Skills</a>
-          </li>
-          <li className="navbar-link">
-            <a href="#contact" onClick={toggleMenu}>Contact</a>
-          </li>
-        </ul>
-      )}
+        ))}
+      </ul>
     </div>
   );
 };

@@ -1,97 +1,132 @@
 /* styles/card.css */
 .card {
-  border: 1px solid #333;
   width: 100%;
-  max-width: 300px;
-  border-color: #08E95E;
+  max-width: 380px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  position: relative;
 }
 
-.card-sm {
-  width: 100%;
-  max-width: 350px;
+.card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(99, 102, 241, 0.45);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(34, 211, 238, 0.12), 0 0 35px rgba(99, 102, 241, 0.12);
+}
+
+.card-image-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
 }
 
 .card-image {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease, filter 0.35s ease;
+  display: block;
 }
 
-.card-image-sm {
-  width: 100%;
+.card:hover .card-image {
+  transform: scale(1.06);
+  filter: saturate(1.05) brightness(0.8);
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: linear-gradient(to top, rgba(2, 6, 23, 0.82), rgba(2, 6, 23, 0.15) 60%, transparent);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.card:hover .card-overlay,
+.card:focus-within .card-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-overlay-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #04131a;
+  background: linear-gradient(90deg, #22d3ee, #818cf8);
+  border: 1px solid transparent;
+}
+
+.card-overlay-btn-secondary {
+  background: rgba(15, 23, 42, 0.65);
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.35);
+  backdrop-filter: blur(8px);
 }
 
 .card-content {
-  padding: 1rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.85rem;
 }
 
 .card-title {
-  font-size: 2.25rem;
-  font-weight: 200;
-  line-height: 2.5rem;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  color: #f8fafc;
 }
 
-.card-tags {
-  background-color: #0abde3;
-  margin-right: 0.5rem;
-  margin-top: 0.5rem;
-  padding: 3px 10px;
-  display: inline-block;
-  color: #fff;
-  font-size: 0.875rem;
+.card-desc {
+  margin: 0;
+  color: #cbd5e1;
+  line-height: 1.7;
+  font-size: 0.96rem;
 }
 
-.navbar-link {
-  cursor: pointer;
+.card-tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.navbar-link:hover {
-  color: #c5c5c5;
+.card-tag {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #dbeafe;
+  background: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(99, 102, 241, 0.28);
 }
 
-.card-tags:last-child {
-  margin-right: 0;
+.card-tag:nth-child(2n) {
+  color: #cffafe;
+  background: rgba(34, 211, 238, 0.1);
+  border-color: rgba(34, 211, 238, 0.25);
 }
 
-.card-tags:nth-child(2) {
-  background-color: #a55eea;
-}
-
-.card-tags:nth-child(3) {
-  background-color: #20bf6b;
-}
-
-.card-tags:nth-child(4) {
-  background-color: #eb4d4b;
-}
-
-.card-tags:nth-child(5) {
-  background-color: #10ac84;
-}
-
-.card-tags:nth-child(6) {
-  background-color: #5352ed;
-}
-
-.card-tags:nth-child(7) {
-  background-color: #db9f1e;
-}
-
-/* Responsive Design */
-@media (max-width: 1024px) {
-  .card {
-    max-width: 100%;
-  }
-
-  .card-sm {
-    max-width: 100%;
-  }
-
-  .card-title {
-    font-size: 2rem;
-  }
+.card-tag:nth-child(3n) {
+  color: #f3e8ff;
+  background: rgba(168, 85, 247, 0.12);
+  border-color: rgba(168, 85, 247, 0.25);
 }
 
 @media (max-width: 768px) {
@@ -99,21 +134,9 @@
     max-width: 100%;
   }
 
-  .card-title {
-    font-size: 1.75rem;
-  }
-
-  .card-tags {
-    font-size: 0.75rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .card-title {
-    font-size: 1.5rem;
-  }
-
-  .card-tags {
-    font-size: 0.7rem;
+  .card-overlay {
+    opacity: 1;
+    transform: none;
+    background: linear-gradient(to top, rgba(2, 6, 23, 0.75), rgba(2, 6, 23, 0.05) 65%);
   }
 }
