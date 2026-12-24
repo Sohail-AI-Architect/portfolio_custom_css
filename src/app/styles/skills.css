@@ -1,4 +1,5 @@
 .skills-container {
+  overflow-x: clip;
   padding: 7rem 1.25rem 1rem;
   width: 100%;
   max-width: 1280px;
