@@ -44,19 +44,22 @@ const Hero = () => {
     <div id="hero" className="hero-container">
       <div className="hero-bg-orb hero-bg-orb-cyan" aria-hidden="true"></div>
       <div className="hero-bg-orb hero-bg-orb-violet" aria-hidden="true"></div>
+      <div className="hero-bg-orb hero-bg-orb-indigo" aria-hidden="true"></div>
       <Navbar />
       <div className="hero-content">
         <div className="hero-visual" data-aos="zoom-in">
-          <div className="hero-halo">
-            <div className="hero-halo-inner">
+          <div className="hero-portrait-wrap">
+            <div className="hero-portrait-glow" aria-hidden="true"></div>
+            <div className="hero-portrait-card">
               <Image
                 src="/banner_bg.png"
                 alt="Sohail Nawaz portfolio visual"
-                width={420}
-                height={420}
+                width={520}
+                height={640}
                 className="hero-profile-image"
                 priority
               />
+              <div className="hero-portrait-overlay" aria-hidden="true"></div>
             </div>
           </div>
         </div>
