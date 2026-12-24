@@ -1,7 +1,7 @@
 /* hero.css */
 .hero-container {
   min-height: 100vh;
-  background: no-repeat url('/banner_bg.png');
+  background: no-repeat url("/banner_bg.png");
   background-size: 35%;
   background-position: left 100px top 100px;
 }
@@ -22,24 +22,24 @@
   font-size: 6.25rem;
 }
 
-.hero-msin p {
+.hero-main p {
   margin: 0;
 }
 
 /* Responsive adjustments */
 @media (max-width: 1024px) {
   .hero-container {
-    background-size: 50%; 
-    background-position: center; 
+    background-size: 50%;
+    background-position: center;
   }
 
   .hero-content {
-    grid-template-columns: 1fr; 
+    grid-template-columns: 1fr;
     text-align: left;
   }
 
   .hero-text {
-    font-size: 3rem; 
+    font-size: 3rem;
   }
 }
 

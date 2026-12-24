@@ -1,14 +1,14 @@
 /* styles/card.css */
 .card {
-  border: 1px solid #333; 
-  width: 100%; 
-  max-width: 300px; 
+  border: 1px solid #333;
+  width: 100%;
+  max-width: 300px;
   border-color: #08E95E;
 }
 
 .card-sm {
   width: 100%;
-  max-width: 350px; 
+  max-width: 350px;
 }
 
 .card-image {
@@ -28,8 +28,8 @@
 }
 
 .card-title {
-  font-size: 2.25rem; 
-  font-weight: 200; 
+  font-size: 2.25rem;
+  font-weight: 200;
   line-height: 2.5rem;
 }
 

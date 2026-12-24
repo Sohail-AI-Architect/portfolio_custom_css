@@ -26,7 +26,7 @@
 }
 
 .contact-text {
-  color: #4b5563;
+  color: #e2e8f0;
   font-size: 1.125rem;
   padding-top: 0.5rem;
   line-height: 1.5;
@@ -41,7 +41,11 @@
 
 .contact-flex a {
   color: #fff;
-  text-decoration:none;
+  text-decoration: none;
+}
+
+.contact-flex a:hover {
+  text-decoration: underline;
 }
 
 .contact-space {
@@ -56,40 +60,61 @@
   gap: 0.25rem;
 }
 
+.form label {
+  color: #e2e8f0;
+  font-size: 1rem;
+}
 
-.input-field, .textarea-field {
+.input-field,
+.textarea-field {
   background-color: transparent;
-  border: 1px solid #333; 
-  padding: 0.5rem;
-  border-radius: none; 
-  border-color: #08E95E;
+  border: 1px solid #08e95e;
+  padding: 0.75rem;
+  border-radius: 0;
+  color: #ffffff;
+}
+
+.input-field:focus,
+.textarea-field:focus {
+  outline: 2px solid #08e95e;
+  outline-offset: 2px;
 }
 
 .textarea-field {
-  resize: vertical; 
-  height: auto; 
-  min-height: 150px; 
+  resize: vertical;
+  height: auto;
+  min-height: 150px;
 }
 
-/* Button Styling */
 .button {
-  width: fit-content; 
-  background-color: #08E95E;
-  color: #fff;
-  padding: 0.5rem; 
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  width: fit-content;
+  background-color: #08e95e;
+  color: #062b14;
+  padding: 0.75rem 1.5rem;
   font-size: 100%;
-    font-weight: inherit;
-    line-height: inherit;
-    letter-spacing: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  letter-spacing: inherit;
   border: none;
   cursor: pointer;
-  border-radius: none; 
+  border-radius: 0;
   transition: background-color 0.3s ease;
 }
 
 .button:hover {
-  background-color: #555;
+  background-color: #2ff07a;
 }
 
+.form-feedback {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.form-feedback-success {
+  color: #86efac;
+}
+
+.form-feedback-error {
+  color: #fca5a5;
+}

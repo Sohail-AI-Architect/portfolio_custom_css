@@ -68,15 +68,15 @@
 /* Responsive styles for smaller screens */
 @media (max-width: 1024px) {
   .navbar-links {
-    display: none; 
+    display: none;
   }
 
   .navbar-menu-icon {
-    display: block; 
+    display: block;
   }
 
   .navbar-menu.open {
-    display: flex; 
+    display: flex;
   }
   .navbar-menu li a {
     color: #fff;

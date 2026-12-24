@@ -1,50 +1,128 @@
-# Portfolio Custom CSS
+<div align="center">
 
-A **personal portfolio website** built entirely with **custom CSS**, showcasing skills, projects, experience, and contact information. Designed for full control over styling, layout, and responsiveness.
+# Sohail Nawaz ? Portfolio (Custom CSS)
+
+**A clean, responsive personal portfolio built with Next.js, TypeScript, and handcrafted custom CSS ? showcasing projects, skills, and contact in a fast, production-ready single-page experience.**
+
+[![CI](https://github.com/Sohail-AI-Architect/portfolio_custom_css/actions/workflows/ci.yml/badge.svg)](https://github.com/Sohail-AI-Architect/portfolio_custom_css/actions/workflows/ci.yml)
+[![Next.js 14](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Custom CSS](https://img.shields.io/badge/Styling-Custom_CSS-1572B6?logo=css3&logoColor=white)](src/app/styles)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f)](LICENSE)
+
+[Overview](#overview) ? [Features](#features) ? [Architecture](#architecture) ? [Quick Start](#quick-start) ? [Quality Gates](#quality-gates) ? [Deployment](#deployment)
+
+</div>
 
 ---
 
-## 🚀 Features
+## Overview
 
-- Fully **responsive design** for desktops, tablets, and mobile devices  
-- Sections for **About Me**, **Skills**, **Projects**, and **Contact**  
-- Custom animations, transitions, and hover effects  
-- Clean and organized **semantic HTML and CSS**  
-- Easy to **customize and extend**  
+This repository contains a personal portfolio website for **Sohail Nawaz (AI Architect & Full-Stack Developer)**. It is built with the Next.js App Router and styled entirely with custom CSS (no UI framework), focusing on clear presentation, responsive layout, and maintainable component structure.
 
----
+## Features
 
-## 🛠 Installation
+| Area | What it includes |
+|---|---|
+| **Hero & Navigation** | Branded hero section with responsive navbar and mobile menu toggle. |
+| **Projects Showcase** | Project cards with image, description, and technology tags (custom CSS grid layout). |
+| **Skills & About** | Skills/technology overview and a concise professional introduction. |
+| **Contact (Client-side)** | Accessible contact form with inline validation and a mailto-based handoff (no fake backend submission). |
+| **Responsive UI** | Custom CSS responsive rules for desktop, tablet, and mobile screens. |
+| **Quality & CI** | Hygiene checks, linting, TypeScript typecheck, and production build in GitHub Actions. |
 
-1. Clone the repository:  
-   ```bash
-   git clone https://github.com/yourusername/portfolio_custom_css.git
-Navigate to the project folder:
+## Architecture
 
+```mermaid
+flowchart LR
+    A["Visitor<br/>Desktop or Mobile"] --> B["Next.js App Router<br/>layout.tsx + page.tsx"]
+    B --> C["UI Sections<br/>Hero, Projects, Skills, Contact, About"]
+    C --> D["Custom CSS Modules by Section<br/>src/app/styles/*.css"]
+    C --> E["Static Assets<br/>public/images and fonts"]
+    C --> F["Contact Form<br/>Client-side validation + mailto draft"]
+    B --> G["Vercel / Node Runtime<br/>Production build output"]
+```
+
+## Project Structure
+
+```text
+.
+??? .github/workflows/ci.yml      # 3-job CI (hygiene, lint+typecheck, build)
+??? public/                       # Static images/assets
+??? scripts/
+?   ??? ci_hygiene.py             # UTF-8/LF/whitespace/conflict/secret checks
+??? src/
+?   ??? app/
+?   ?   ??? layout.tsx            # Root layout + metadata
+?   ?   ??? page.tsx              # Home page composition
+?   ?   ??? globals.css           # Global base styles
+?   ?   ??? styles/               # Section-level custom CSS
+?   ??? components/               # Reusable UI sections/components
+??? .editorconfig
+??? .gitattributes
+??? LICENSE
+??? next.config.mjs
+??? package.json
+??? tsconfig.json
+```
+
+## Quick Start
+
+### Prerequisites
+- Node.js 20+ (recommended)
+- npm 10+
+
+### Run locally
+
+```bash
+git clone https://github.com/Sohail-AI-Architect/portfolio_custom_css.git
 cd portfolio_custom_css
+npm ci
+npm run dev
+```
 
+Open `http://localhost:3000`.
 
-Open index.html in your browser to view the portfolio.
+### Production build
 
-⚡ Usage
+```bash
+npm run build
+npm run start
+```
 
-Customize the About Me, Skills, and Projects sections with your personal information.
+## Quality Gates
 
-Modify the CSS files to adjust colors, fonts, and layout.
+Run the same checks used by CI:
 
-Add your own animations or effects to make the portfolio unique.
+```bash
+python scripts/ci_hygiene.py
+npm run lint
+npm run typecheck
+npm run build
+```
 
-📝 Contributing
+CI workflow (`.github/workflows/ci.yml`) runs 3 jobs:
+1. **Repository hygiene**
+2. **Lint & typecheck**
+3. **Production build**
 
-Contributions are welcome! You can:
+## Deployment
 
-Submit bug reports or feature requests
+This project is optimized for **Vercel** (recommended for Next.js).
 
-Open pull requests for improvements or fixes
+1. Import the GitHub repository into Vercel.
+2. Use the default Next.js build settings (`npm run build`).
+3. Deploy and set the production URL in the GitHub repository About section.
 
-Suggest enhancements for design or functionality
+> No fake/live URL is hardcoded in this README. Add the real Vercel URL after deployment.
 
-📄 License
+## License & Author
 
-This project is licensed under the MIT License. See the LICENSE
- file for details.
+- **License:** MIT ? see [LICENSE](LICENSE)
+- **Author:** Sohail Nawaz ([Sohail-AI-Architect](https://github.com/Sohail-AI-Architect))
+
+---
+
+<div align="center">
+Built with <strong>Next.js</strong>, <strong>TypeScript</strong>, and <strong>custom CSS</strong>.
+</div>

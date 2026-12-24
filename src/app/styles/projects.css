@@ -1,6 +1,6 @@
 /* styles/projects.css */
 .projects-container {
-  padding-top: 8rem; 
+  padding-top: 8rem;
   width: 100%;
   margin-right: auto;
   margin-left: auto;
@@ -10,19 +10,19 @@
 
 .projects-grid {
   display: grid;
-  gap: 2.5rem; 
+  gap: 2.5rem;
 }
 
 .projects-grid-xl {
-  gap: 2.5rem; 
+  gap: 2.5rem;
 }
 
 .projects-grid-md-2 {
-  grid-template-columns: repeat(2, 1fr); 
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .projects-grid-lg-3 {
-  grid-template-columns: repeat(3, 1fr); 
+  grid-template-columns: repeat(3, 1fr);
 }
 
 
