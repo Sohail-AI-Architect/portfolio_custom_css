@@ -50,17 +50,25 @@ const Hero = () => {
         <div className="hero-visual" data-aos="zoom-in">
           <div className="hero-portrait-wrap">
             <div className="hero-portrait-glow" aria-hidden="true"></div>
-            <div className="hero-portrait-card">
-              <Image
-                src="/banner_bg.png"
-                alt="Sohail Nawaz portfolio visual"
-                width={520}
-                height={640}
-                className="hero-profile-image"
-                priority
-              />
-              <div className="hero-portrait-overlay" aria-hidden="true"></div>
-            </div>
+            <figure className="hero-portrait-card">
+              <div className="hero-portrait-frame">
+                <Image
+                  src="/hero-portrait.jpg"
+                  alt="Sohail Nawaz, AI Architect and Full-Stack Developer"
+                  width={896}
+                  height={1120}
+                  sizes="(max-width: 1024px) 84vw, 380px"
+                  quality={95}
+                  className="hero-profile-image"
+                  priority
+                />
+                <div className="hero-portrait-overlay" aria-hidden="true"></div>
+              </div>
+              <figcaption className="hero-status-pill">
+                <span className="hero-status-dot" aria-hidden="true"></span>
+                Available for AI &amp; Full-Stack Projects
+              </figcaption>
+            </figure>
           </div>
         </div>
 
