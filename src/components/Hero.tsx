@@ -1,129 +1,129 @@
-import React, { useEffect, useState } from "react";
-import { FaGithub, FaArrowDown } from "react-icons/fa";
-import Navbar from "./Navbar";
+import React from "react";
+import { FiArrowRight, FiMail } from "react-icons/fi";
 import "../app/styles/hero.css";
 
-const roles = [
-  "an AI Architect",
-  "a Full-Stack Developer",
-  "a Next.js & FastAPI Engineer",
-];
-
-const stack = [
-  "Next.js",
-  "FastAPI",
-  "PostgreSQL",
-  "pgvector",
-  "Kafka",
-  "AI Agents",
-];
-
 const Hero = () => {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const current = roles[roleIndex];
-    const timeout = window.setTimeout(
-      () => {
-        if (!isDeleting) {
-          const next = current.slice(0, displayText.length + 1);
-          setDisplayText(next);
-          if (next === current) {
-            window.setTimeout(() => setIsDeleting(true), 1400);
-          }
-        } else {
-          const next = current.slice(0, Math.max(0, displayText.length - 1));
-          setDisplayText(next);
-          if (next.length === 0) {
-            setIsDeleting(false);
-            setRoleIndex((prev) => (prev + 1) % roles.length);
-          }
-        }
-      },
-      isDeleting ? 38 : 78
-    );
-
-    return () => window.clearTimeout(timeout);
-  }, [displayText, isDeleting, roleIndex]);
-
   return (
     <section id="hero" className="hero-container" aria-labelledby="hero-title">
-      <div className="hero-bg-orb hero-bg-orb-cyan" aria-hidden="true"></div>
-      <div className="hero-bg-orb hero-bg-orb-violet" aria-hidden="true"></div>
-      <div className="hero-bg-orb hero-bg-orb-indigo" aria-hidden="true"></div>
-      <Navbar />
+      <div className="hero-bg" aria-hidden="true">
+        <div className="hero-grid"></div>
+        <div className="hero-spotlight"></div>
+      </div>
+
       <div className="hero-content">
         <div className="hero-copy">
-          <p className="hero-status-pill" data-aos="fade-down">
+          <p className="hero-status-pill">
             <span className="hero-status-dot" aria-hidden="true"></span>
             Available for AI &amp; Full-Stack Projects
           </p>
 
-          <p className="hero-intro" data-aos="fade-up">
-            Hello, I&apos;m
-          </p>
-          <h1 id="hero-title" className="hero-name" data-aos="fade-up" data-aos-delay="50">
-            <span className="hero-name-gradient">Sohail Nawaz</span>
+          <h1 id="hero-title" className="hero-name">
+            Sohail Nawaz
           </h1>
-          <p
-            className="hero-role"
-            data-aos="fade-up"
-            data-aos-delay="100"
-            aria-label={`Role: ${roles[roleIndex].replace(/^an? /, "")}`}
-          >
-            <span className="hero-role-static">I&apos;m </span>
-            <span className="hero-role-dynamic">{displayText}</span>
-            <span className="hero-cursor" aria-hidden="true">|</span>
-          </p>
-          <p className="hero-summary" data-aos="fade-up" data-aos-delay="150">
-            AI Architect &amp; Full-Stack Developer building intelligent, production-ready
-            platforms with Next.js, TypeScript, and scalable AI backends.
+
+          <p className="hero-role">
+            <span className="hero-role-part">AI Architect</span>{" "}
+            <span className="hero-role-sep" aria-hidden="true">
+              &middot;
+            </span>{" "}
+            <span className="hero-role-part hero-role-part--2">Full-Stack Engineer</span>{" "}
+            <span className="hero-role-sep" aria-hidden="true">
+              &middot;
+            </span>{" "}
+            <span className="hero-role-part hero-role-part--3">LLM Systems</span>
+            <span className="hero-role-caret" aria-hidden="true"></span>
           </p>
 
-          <div className="hero-actions" data-aos="fade-up" data-aos-delay="200">
+          <p className="hero-summary">
+            I design and ship production AI systems &mdash; agentic workflows, retrieval
+            pipelines, and resilient full-stack products.
+          </p>
+
+          <div className="hero-actions">
             <a className="hero-btn hero-btn-primary" href="#projects">
-              <span>View Projects</span>
+              View Projects
+              <FiArrowRight size={16} aria-hidden="true" />
             </a>
             <a className="hero-btn hero-btn-secondary" href="#contact">
+              <FiMail size={15} aria-hidden="true" />
               Contact Me
             </a>
-            <a
-              className="hero-icon-link"
-              href="https://github.com/Sohail-AI-Architect"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub profile"
-            >
-              <FaGithub size={20} />
-            </a>
           </div>
+        </div>
 
-          <div
-            className="hero-stack"
-            data-aos="fade-up"
-            data-aos-delay="250"
-            aria-label="Core technology stack"
-          >
-            <span className="hero-stack-label">Core Stack</span>
-            <ul className="hero-stack-list">
-              {stack.map((item) => (
-                <li className="hero-stack-pill" key={item}>
-                  <span className="hero-stack-dot" aria-hidden="true"></span>
-                  {item}
-                </li>
-              ))}
-            </ul>
+        <div className="hero-terminal-wrap">
+          <div className="hero-terminal" role="group" aria-label="System status overview">
+            <div className="terminal-bar">
+              <div className="terminal-dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span className="terminal-title">sohail@portfolio: ~/system</span>
+              <span className="terminal-state">
+                <span className="terminal-state-dot" aria-hidden="true"></span>
+                online
+              </span>
+            </div>
+
+            <div className="terminal-body">
+              <div className="terminal-row">
+                <span className="terminal-prompt" aria-hidden="true">
+                  $
+                </span>
+                <span className="terminal-command">status --live</span>
+              </div>
+              <div className="terminal-output terminal-output--status">
+                <span className="terminal-pulse-dot" aria-hidden="true"></span>
+                <span>
+                  <strong>77</strong> repos &middot; <strong>6</strong> flagship &middot;{" "}
+                  <strong>4</strong> live demos
+                </span>
+              </div>
+
+              <div className="terminal-divider" aria-hidden="true"></div>
+
+              <div className="terminal-row">
+                <span className="terminal-prompt" aria-hidden="true">
+                  $
+                </span>
+                <span className="terminal-command">stack --core</span>
+              </div>
+              <div className="terminal-output">
+                Next.js &middot; FastAPI &middot; pgvector &middot; Kafka
+              </div>
+
+              <div className="terminal-divider" aria-hidden="true"></div>
+
+              <div className="terminal-row">
+                <span className="terminal-prompt" aria-hidden="true">
+                  $
+                </span>
+                <span className="terminal-command">focus --current</span>
+              </div>
+              <div className="terminal-output">
+                Agentic AI &middot; RAG &middot; Event-driven backends
+              </div>
+
+              <div className="terminal-row terminal-row--prompt" aria-hidden="true">
+                <span className="terminal-prompt">$</span>
+                <span className="terminal-cursor"></span>
+              </div>
+            </div>
+
+            <div className="terminal-footer">
+              <span>metrics verified &middot; Dec 2026</span>
+              <span className="terminal-footer-mark" aria-hidden="true">
+                AI / FULL-STACK
+              </span>
+            </div>
           </div>
         </div>
       </div>
 
       <a className="hero-scroll" href="#about" aria-label="Scroll to about section">
-        <span className="hero-scroll-mouse" aria-hidden="true">
-          <span className="hero-scroll-wheel"></span>
-        </span>
-        <FaArrowDown className="hero-scroll-arrow" aria-hidden="true" />
+        <span>Scroll</span>
+        <span className="hero-scroll-line" aria-hidden="true"></span>
       </a>
     </section>
   );

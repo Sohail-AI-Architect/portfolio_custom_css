@@ -1,43 +1,83 @@
 /* styles/heading.css */
-.heading-container {
-  text-align: center;
-  font-size: 2.5rem;
-  line-height: 2.5rem;
-  padding-bottom: 1.25rem;
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
 }
 
-.heading-title {
-  border-bottom: 0;
-  display: inline-block;
-  padding-bottom: 0.5rem;
+.section-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.section-eyebrow {
   margin: 0;
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.15;
-  font-weight: 800;
-  color: #f8fafc;
-  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
-.heading-title::after {
+.section-eyebrow::before {
   content: "";
-  display: block;
-  width: 72%;
-  height: 4px;
-  margin: 0.8rem auto 0;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #22d3ee, #6366f1, #a855f7);
+  width: 1.5rem;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.7;
 }
 
-@media (max-width: 1024px) {
-  .heading-container {
-    font-size: 2rem;
-    line-height: 2rem;
+.section-title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(2rem, 4vw, 3.35rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.section-description {
+  margin: 0;
+  max-width: 430px;
+  color: var(--text-secondary);
+  font-size: 0.97rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+@media (min-width: 900px) {
+  .section-header--split {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3.5rem;
+  }
+
+  .section-header--split .section-description {
+    padding-bottom: 0.3rem;
   }
 }
 
-@media (max-width: 768px) {
-  .heading-container {
-    font-size: 1.5rem;
-    line-height: 1.5rem;
+@media (max-width: 640px) {
+  .section-header {
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.85rem, 8.5vw, 2.5rem);
+  }
+
+  .section-description {
+    font-size: 0.93rem;
   }
 }

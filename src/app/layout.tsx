@@ -1,22 +1,41 @@
 import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
 import "./globals.css";
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 
-const inter = Inter({ subsets: ["latin"] });
+const geistSans = localFont({
+  src: "./fonts/GeistVF.woff",
+  variable: "--font-geist-sans",
+  weight: "100 900",
+  display: "swap",
+});
 
+const geistMono = localFont({
+  src: "./fonts/GeistMonoVF.woff",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+  display: "swap",
+});
+
+const siteTitle = "Sohail Nawaz | AI Architect & Full-Stack Engineer";
 const siteDescription =
-  "Portfolio of Sohail Nawaz, an AI Architect and Full-Stack Developer building production-ready AI agents and full-stack platforms with Next.js, FastAPI, PostgreSQL, and custom CSS.";
+  "Portfolio of Sohail Nawaz, an AI Architect and Full-Stack Engineer building production AI agents, RAG pipelines, and resilient full-stack products with Next.js, FastAPI, and PostgreSQL.";
+
+export const viewport: Viewport = {
+  themeColor: "#0b0e13",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-custom-css-topaz-eta.vercel.app"),
-  title: "Sohail Nawaz | AI Architect & Full-Stack Developer",
+  title: siteTitle,
   description: siteDescription,
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Sohail Nawaz | AI Architect & Full-Stack Developer",
+    title: siteTitle,
     description: siteDescription,
     url: "/",
     siteName: "Sohail Nawaz Portfolio",
@@ -24,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Sohail Nawaz | AI Architect & Full-Stack Developer",
+    title: siteTitle,
     description: siteDescription,
   },
 };
@@ -36,7 +55,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        <Navbar />
         {children}
         <Footer />
       </body>

@@ -1,97 +1,60 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
+import Heading from "./Heading";
 import "../app/styles/about.css";
 
-type Stat = { label: string; value: number };
+type Stat = {
+  label: string;
+  value: number;
+  detail: string;
+};
 
 // Verified on December 25, 2026:
 // - GitHub API reports 77 public repositories for Sohail-AI-Architect.
 // - 6 projects are featured in this portfolio.
 // - 4 of those 6 projects have verified live deployments.
 const stats: Stat[] = [
-  { label: "Public Repositories", value: 77 },
-  { label: "Featured Projects", value: 6 },
-  { label: "Verified Live Demos", value: 4 },
+  { label: "Public Repositories", value: 77, detail: "GitHub API" },
+  { label: "Featured Projects", value: 6, detail: "Selected builds" },
+  { label: "Verified Live Demos", value: 4, detail: "Publicly reachable" },
 ];
 
 const About = () => {
-  const sectionRef = useRef<HTMLDivElement | null>(null);
-  const [counts, setCounts] = useState<number[]>(() => stats.map((stat) => stat.value));
-  const [started, setStarted] = useState(false);
-
-  useEffect(() => {
-    const node = sectionRef.current;
-    if (!node) return;
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setStarted(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!started) return;
-
-    const duration = 1200;
-    const start = performance.now();
-    let frame = 0;
-
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCounts(stats.map((stat) => Math.round(stat.value * eased)));
-      if (progress < 1) {
-        frame = window.requestAnimationFrame(tick);
-      } else {
-        setCounts(stats.map((stat) => stat.value));
-      }
-    };
-
-    frame = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(frame);
-  }, [started]);
-
   return (
-    <div id="about" className="about-container" ref={sectionRef}>
+    <section id="about" className="section-shell about-section">
+      <Heading eyebrow="01 — About" title="Building practical AI with product-grade polish." />
+
       <div className="about-grid">
-        <div className="about-copy" data-aos="fade-right">
-          <p className="about-kicker">About Me</p>
-          <h2 className="about-heading">Building practical AI &amp; web products with polish.</h2>
-          <p className="about-text">
-            I&apos;m Sohail Nawaz, an AI Architect and Full-Stack Developer focused on
-            building intelligent, user-friendly products. I work across Next.js
-            frontends, FastAPI backends, and agentic AI workflows &mdash; turning ideas
-            into clean, production-ready systems.
+        <div className="about-copy">
+          <p className="about-lead">
+            I&apos;m Sohail Nawaz, an AI Architect and Full-Stack Engineer focused on
+            building intelligent, user-friendly products.
           </p>
           <p className="about-text">
-            I care about clear UX, maintainable architecture, and shipping work that
-            looks professional and performs reliably.
+            I work across Next.js frontends, FastAPI backends, and agentic AI workflows
+            &mdash; turning ideas into clean, production-ready systems.
+          </p>
+          <p className="about-text">
+            I care about clear UX, maintainable architecture, and shipping work that looks
+            professional and performs reliably.
           </p>
         </div>
 
-        <div className="about-stats" data-aos="fade-left">
-          {stats.map((stat, i) => (
-            <div className="about-stat-card" key={stat.label}>
-              <div className="about-stat-value">{counts[i]}</div>
-              <div className="about-stat-label">{stat.label}</div>
+        <div className="about-stats" aria-label="Verified portfolio metrics">
+          {stats.map((stat) => (
+            <div className="about-stat about-stat-card" key={stat.label}>
+              <span className="about-stat-value">{stat.value}</span>
+              <div className="about-stat-meta">
+                <span className="about-stat-label">{stat.label}</span>
+                <span className="about-stat-detail">{stat.detail}</span>
+              </div>
             </div>
           ))}
           <p className="about-stats-note">
-            Counts verified in December 2026 via the GitHub API and live deployment checks.
+            Verified December 2026 via the GitHub API and live deployment checks.
           </p>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

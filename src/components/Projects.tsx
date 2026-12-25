@@ -1,6 +1,6 @@
 import React from "react";
+import Card, { type CardSize } from "./Card";
 import Heading from "./Heading";
-import Card from "./Card";
 import "../app/styles/projects.css";
 
 type Project = {
@@ -62,17 +62,23 @@ const projects: Project[] = [
   },
 ];
 
+const getCardSize = (index: number): CardSize => {
+  if (index === 0) return "wide";
+  if (index === 1) return "featured";
+  return "tile";
+};
+
 const Projects = () => {
   return (
-    <div id="projects" className="projects-container">
-      <Heading title="Featured Projects" />
-      <p className="projects-subtitle" data-aos="fade-up">
-        Selected AI, MCP, and full-stack work. Every card links to its own public
-        repository, with a live demo shown whenever a verified deployment is
-        available.
-      </p>
+    <section id="projects" className="section-shell projects-section">
+      <Heading
+        eyebrow="02 — Selected Work"
+        title="Featured Projects"
+        description="Six verified AI, MCP, and full-stack builds. Each card links to its own public repository, with a live demo only where a deployment has been verified."
+      />
+
       <div className="projects-grid">
-        {projects.map((project) => (
+        {projects.map((project, index) => (
           <Card
             key={project.repoUrl}
             title={project.title}
@@ -81,10 +87,12 @@ const Projects = () => {
             tags={project.tags}
             repoUrl={project.repoUrl}
             demoUrl={project.demoUrl}
+            size={getCardSize(index)}
+            index={index}
           />
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

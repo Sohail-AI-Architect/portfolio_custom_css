@@ -48,12 +48,12 @@ About-section figures use the same verification pass: **77 public repositories**
 
 | Area | What it includes |
 |---|---|
-| **Hero & Navigation** | Centered, image-free executive hero with an animated role switcher, availability pill, dual CTAs, and floating glass tech-stack pills; responsive navbar and mobile menu toggle. |
-| **About & Statistics** | Concise professional introduction with verified counters for public repositories, featured projects, and live demos. |
-| **Projects Showcase** | Six AI, MCP, and full-stack project cards with real preview images, technology tags, dedicated repository links, and verified live demo buttons where available. |
-| **Skills** | Verified capability stack spanning Next.js, React, TypeScript, FastAPI, Python, PostgreSQL, pgvector, Apache Kafka, Supabase, MCP, and Docker. |
-| **Contact (Client-side)** | Accessible contact form with inline validation and a mailto-based handoff to `sohailmahum8@gmail.com` (no fake backend submission). |
-| **Responsive UI** | Custom CSS responsive rules for desktop, tablet, and mobile screens with reduced-motion support. |
+| **Hero & Navigation** | Split, image-free executive hero with a pure HTML/CSS system-status terminal card, availability pill, role line, dual CTAs, faint dot-grid spotlight, and a fixed glass navbar with mobile menu. |
+| **About & Statistics** | Concise editorial introduction paired with hairline-divided `77 / 6 / 4` verified metrics set in `tabular-nums`. |
+| **Projects Showcase** | Six AI, MCP, and full-stack project cards in a responsive 12-column bento grid, with cursor-tracking spotlight borders, real preview images, technology tags, dedicated repository links, and verified live demo buttons where available. |
+| **Skills** | Three categorized rows (`AI & LLMs`, `Backend & Data`, `Frontend & Cloud`) with minimal monospace chips covering Next.js, React, TypeScript, FastAPI, Python, PostgreSQL, pgvector, Apache Kafka, Supabase, MCP, Docker, and more. |
+| **Contact (Client-side)** | Two-column dark contact card with copy-to-clipboard email button, GitHub link, and an accessible form with inline validation and mailto handoff to `sohailmahum8@gmail.com` (no fake backend submission). |
+| **Responsive UI** | Custom CSS design tokens and responsive rules for desktop, tablet, and mobile screens with reduced-motion support and no animation library. |
 | **Quality & CI** | Hygiene checks, linting, TypeScript typecheck, and production build in GitHub Actions. |
 
 ## Architecture

@@ -4,7 +4,12 @@ import "../app/styles/footer.css";
 const Footer = () => {
   return (
     <footer className="footer">
-      &copy; 2026 Sohail Nawaz. All rights reserved.
+      <div className="footer-inner">
+        <p className="footer-text">
+          &copy; 2026 Sohail Nawaz. All rights reserved.
+        </p>
+        <p className="footer-meta">AI Architect &middot; Full-Stack Engineer</p>
+      </div>
     </footer>
   );
 };
