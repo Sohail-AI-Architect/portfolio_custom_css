@@ -3,48 +3,62 @@ import Heading from "./Heading";
 import Card from "./Card";
 import "../app/styles/projects.css";
 
-const data = [
+type Project = {
+  title: string;
+  desc: string;
+  img: string;
+  tags: string[];
+  repoUrl: string;
+  demoUrl?: string;
+};
+
+// Repositories and live deployments were verified on December 25, 2026.
+const projects: Project[] = [
   {
-    id: 0,
-    title: "Todo List App",
-    desc: "A React and TypeScript based app for managing and organizing your tasks efficiently.",
-    img: "/project_01.jpg",
-    tags: ["React", "Node", "CSS", "TypeScript"],
+    title: "Customer Success Digital FTE",
+    desc: "Event-driven, omnichannel AI customer-support backend for Web, Gmail, and WhatsApp — FastAPI intake, PostgreSQL + pgvector RAG, Kafka workers, and OpenAI-compatible tool-calling agents.",
+    img: "/projects/customer-success-fte.jpg",
+    tags: ["FastAPI", "PostgreSQL", "pgvector", "Kafka", "RAG"],
+    repoUrl: "https://github.com/Sohail-AI-Architect/hackathon-5",
   },
   {
-    id: 1,
-    title: "Countdown Timer",
-    desc: "A Next.js and TypeScript powered website to track time with an interactive countdown feature.",
-    img: "/project_02.jpg",
-    tags: ["Next.js", "Node", "CSS", "TypeScript"],
+    title: "AetherChat",
+    desc: "Full-stack AI assistant with token-by-token streaming, Markdown replies, and automatic Groq-to-Gemini fallback so conversations stay resilient when a provider fails.",
+    img: "/projects/aetherchat.jpg",
+    tags: ["Next.js", "FastAPI", "Groq", "Gemini"],
+    repoUrl: "https://github.com/Sohail-AI-Architect/fast-api-chatbot",
+    demoUrl: "https://aetherchat-beta.vercel.app",
   },
   {
-    id: 2,
-    title: "Weather Widget",
-    desc: "A Next.js and TypeScript based tool for fetching and displaying real-time weather data.",
-    img: "/project_03.jpg",
-    tags: ["Next.js", "Node", "CSS", "TypeScript"],
+    title: "Connect Agent MCP Server",
+    desc: "Python reference client that connects an OpenAI Agents SDK agent to an external MCP server over Streamable HTTP, with runtime prompt fetching and context-aware tool filtering.",
+    img: "/projects/connect-agent-mcp-server.jpg",
+    tags: ["Python", "MCP", "OpenAI Agents SDK", "Gemini"],
+    repoUrl: "https://github.com/Sohail-AI-Architect/connect_agent_mcp_server",
   },
   {
-    id: 3,
-    title: "Currency Converter",
-    desc: "A simple HTML and TypeScript powered tool for converting currencies with real-time rates.",
-    img: "/project_04.jpg",
-    tags: ["HTML", "Node", "CSS", "TypeScript"],
+    title: "TaskFlow",
+    desc: "AI-powered todo workspace with task CRUD, a progress dashboard, and a natural-language chat assistant that helps plan and manage work from one calm interface.",
+    img: "/projects/taskflow.jpg",
+    tags: ["Next.js", "FastAPI", "PostgreSQL", "Tailwind CSS"],
+    repoUrl: "https://github.com/Sohail-AI-Architect/hackathon-2-todo-app",
+    demoUrl: "https://hackathon-2-todo-app-six.vercel.app",
   },
   {
-    id: 4,
-    title: "Static Interactive Resume",
-    desc: "A TypeScript-based interactive resume built with HTML and CSS, allowing users to showcase their skills dynamically.",
-    img: "/project_05.png",
-    tags: ["HTML", "Node", "CSS", "TypeScript"],
+    title: "PlantAI",
+    desc: "Photo-based plant identification through Pl@ntNet with practical care guidance, Supabase authentication, saved plants, and a personal dashboard.",
+    img: "/projects/plantai.jpg",
+    tags: ["Next.js", "TypeScript", "Supabase", "Pl@ntNet"],
+    repoUrl: "https://github.com/Sohail-AI-Architect/PlantAI",
+    demoUrl: "https://strong-mochi-e3869f.netlify.app",
   },
   {
-    id: 5,
-    title: "Simple Calculator App",
-    desc: "A basic HTML and TypeScript calculator for performing essential arithmetic operations.",
-    img: "/project_06.jpg",
-    tags: ["HTML", "Node", "CSS", "TypeScript"],
+    title: "Zyentic Luxury Storefront",
+    desc: "Full-stack luxury storefront with an editorial React interface, JWT auth, seeded catalog, inquiries, newsletter signup, and server-priced orders on FastAPI and SQLite.",
+    img: "/projects/zyentic.jpg",
+    tags: ["React 19", "TanStack Start", "FastAPI", "SQLite", "JWT"],
+    repoUrl: "https://github.com/Sohail-AI-Architect/zentic-luxury-canvas",
+    demoUrl: "https://zentic-luxury-canvas.vercel.app",
   },
 ];
 
@@ -53,16 +67,20 @@ const Projects = () => {
     <div id="projects" className="projects-container">
       <Heading title="Featured Projects" />
       <p className="projects-subtitle" data-aos="fade-up">
-        A selection of practical builds focused on clean UI, usability, and real-world functionality.
+        Selected AI, MCP, and full-stack work. Every card links to its own public
+        repository, with a live demo shown whenever a verified deployment is
+        available.
       </p>
       <div className="projects-grid">
-        {data.map((el) => (
+        {projects.map((project) => (
           <Card
-            key={el.id}
-            title={el.title}
-            desc={el.desc}
-            img={el.img}
-            tags={el.tags}
+            key={project.repoUrl}
+            title={project.title}
+            desc={project.desc}
+            img={project.img}
+            tags={project.tags}
+            repoUrl={project.repoUrl}
+            demoUrl={project.demoUrl}
           />
         ))}
       </div>

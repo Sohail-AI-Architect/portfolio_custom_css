@@ -5,10 +5,28 @@ import { Inter } from "next/font/google";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const siteDescription =
+  "Portfolio of Sohail Nawaz, an AI Architect and Full-Stack Developer building production-ready AI agents and full-stack platforms with Next.js, FastAPI, PostgreSQL, and custom CSS.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-custom-css-topaz-eta.vercel.app"),
   title: "Sohail Nawaz | AI Architect & Full-Stack Developer",
-  description:
-    "Portfolio of Sohail Nawaz, an AI Architect and Full-Stack Developer building modern web experiences with Next.js, TypeScript, and custom CSS.",
+  description: siteDescription,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Sohail Nawaz | AI Architect & Full-Stack Developer",
+    description: siteDescription,
+    url: "/",
+    siteName: "Sohail Nawaz Portfolio",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Sohail Nawaz | AI Architect & Full-Stack Developer",
+    description: siteDescription,
+  },
 };
 
 export default function RootLayout({

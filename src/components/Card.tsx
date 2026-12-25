@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 import "../app/styles/card.css";
 
 interface PropsType {
@@ -7,37 +8,35 @@ interface PropsType {
   desc: string;
   img: string;
   tags: string[];
+  repoUrl: string;
+  demoUrl?: string;
 }
 
-const Card: React.FC<PropsType> = ({ title, desc, img, tags }) => {
+const Card: React.FC<PropsType> = ({
+  title,
+  desc,
+  img,
+  tags,
+  repoUrl,
+  demoUrl,
+}) => {
   return (
     <article className="card" data-aos="fade-up">
       <div className="card-image-wrap">
         <Image
           className="card-image"
           src={img}
-          width={600}
-          height={420}
-          alt={title}
+          width={1280}
+          height={800}
+          sizes="(max-width: 700px) 100vw, (max-width: 1024px) 50vw, 400px"
+          alt={`${title} preview`}
         />
-        <div className="card-overlay">
-          <a
-            className="card-overlay-btn"
-            href="https://github.com/Sohail-AI-Architect?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Live / Repos
-          </a>
-          <a
-            className="card-overlay-btn card-overlay-btn-secondary"
-            href="https://github.com/Sohail-AI-Architect"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Code / GitHub
-          </a>
-        </div>
+        <span
+          className={`card-badge ${demoUrl ? "card-badge-live" : "card-badge-source"}`}
+        >
+          <span className="card-badge-dot" aria-hidden="true"></span>
+          {demoUrl ? "Live Demo" : "Open Source"}
+        </span>
       </div>
 
       <div className="card-content">
@@ -49,6 +48,30 @@ const Card: React.FC<PropsType> = ({ title, desc, img, tags }) => {
               {el}
             </span>
           ))}
+        </div>
+        <div className="card-links">
+          {demoUrl && (
+            <a
+              className="card-link card-link-primary"
+              href={demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${title} live demo in a new tab`}
+            >
+              <FaExternalLinkAlt size={13} aria-hidden="true" />
+              Live Demo
+            </a>
+          )}
+          <a
+            className="card-link card-link-secondary"
+            href={repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${title} source code on GitHub in a new tab`}
+          >
+            <FaGithub size={16} aria-hidden="true" />
+            Source Code
+          </a>
         </div>
       </div>
     </article>

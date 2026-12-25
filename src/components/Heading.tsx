@@ -1,14 +1,14 @@
 import React from "react";
-import '../app/styles/heading.css';
+import "../app/styles/heading.css";
 
-interface propsType {
+interface PropsType {
   title: string;
 }
 
-const Heading: React.FC<propsType> = ({ title }) => {
+const Heading: React.FC<PropsType> = ({ title }) => {
   return (
     <div className="heading-container">
-      <p className="heading-title">{title}</p>
+      <h2 className="heading-title">{title}</h2>
     </div>
   );
 };
