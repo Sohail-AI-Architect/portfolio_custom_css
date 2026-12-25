@@ -1,48 +1,60 @@
 import React from "react";
+import Heading from "./Heading";
 import "../app/styles/skills.css";
 
-const skills = [
-  "Next.js",
-  "TypeScript",
-  "React",
-  "Node.js",
-  "FastAPI",
-  "PostgreSQL",
-  "Tailwind CSS",
-  "Custom CSS",
+type SkillGroup = {
+  index: string;
+  label: string;
+  items: string[];
+};
+
+const skillGroups: SkillGroup[] = [
+  {
+    index: "01",
+    label: "AI & LLMs",
+    items: ["MCP", "OpenAI Agents SDK", "RAG Pipelines", "pgvector", "Groq", "Gemini"],
+  },
+  {
+    index: "02",
+    label: "Backend & Data",
+    items: ["FastAPI", "Python", "PostgreSQL", "Apache Kafka", "Supabase", "SQLite"],
+  },
+  {
+    index: "03",
+    label: "Frontend & Cloud",
+    items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Start", "Docker"],
+  },
 ];
 
 const Skills = () => {
   return (
-    <div id="skills" className="skills-container">
-      <div className="skills-grid">
-        <div data-aos="fade-right" className="skills-left">
-          <p className="skills-kicker">Core Stack</p>
-          <h2 className="skills-heading">Technologies I work with</h2>
-          <p className="skills-text">
-            I build modern web experiences with a strong focus on clean UI,
-            performance, and maintainable architecture. My stack spans frontend
-            engineering, backend APIs, and AI-powered product workflows.
-          </p>
-        </div>
+    <section id="skills" className="section-shell skills-section">
+      <Heading
+        eyebrow="03 — Capabilities"
+        title="Technical Stack"
+        description="The tools behind the work: agentic AI systems, event-driven backends, and modern product interfaces."
+      />
 
-        <div className="skills-right" data-aos="fade-left">
-          <div className="skills-chips">
-            {skills.map((skill, index) => (
-              <div
-                className="skill-chip"
-                key={skill}
-                data-aos="zoom-in"
-                data-aos-delay={index * 60}
-              >
-                <span className="skill-chip-dot" aria-hidden="true"></span>
-                <span>{skill}</span>
-              </div>
-            ))}
+      <div className="skills-list">
+        {skillGroups.map((group) => (
+          <div className="skills-row" key={group.label}>
+            <div className="skills-row-label">
+              <span className="skills-row-index" aria-hidden="true">
+                {group.index}
+              </span>
+              <h3 className="skills-row-title">{group.label}</h3>
+            </div>
+            <ul className="skills-chips">
+              {group.items.map((skill) => (
+                <li className="skill-chip" key={skill}>
+                  {skill}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        ))}
       </div>
-    </div>
+    </section>
   );
 };
 
