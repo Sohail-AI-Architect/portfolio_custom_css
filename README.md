@@ -42,7 +42,7 @@ Repositories and live deployments were verified on **December 25, 2026**. Projec
 | **PlantAI** | [PlantAI](https://github.com/Sohail-AI-Architect/PlantAI) | [strong-mochi-e3869f.netlify.app](https://strong-mochi-e3869f.netlify.app) | Next.js, TypeScript, Supabase, Pl@ntNet |
 | **Zyentic Luxury Storefront** | [zentic-luxury-canvas](https://github.com/Sohail-AI-Architect/zentic-luxury-canvas) | [zentic-luxury-canvas.vercel.app](https://zentic-luxury-canvas.vercel.app) | React 19, TanStack Start, FastAPI, SQLite, JWT |
 
-About-section figures use the same verification pass: **77 public repositories** (GitHub API), **6 featured projects**, and **5 verified live demos**.
+About-section figures use the same verification pass: **77 public repositories** (GitHub API), **6 featured projects**, and **4 verified live demos**.
 
 ## Features
 

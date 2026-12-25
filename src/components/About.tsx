@@ -6,11 +6,11 @@ type Stat = { label: string; value: number };
 // Verified on December 25, 2026:
 // - GitHub API reports 77 public repositories for Sohail-AI-Architect.
 // - 6 projects are featured in this portfolio.
-// - 5 of those 6 projects have verified live deployments.
+// - 4 of those 6 projects have verified live deployments.
 const stats: Stat[] = [
   { label: "Public Repositories", value: 77 },
   { label: "Featured Projects", value: 6 },
-  { label: "Verified Live Demos", value: 5 },
+  { label: "Verified Live Demos", value: 4 },
 ];
 
 const About = () => {
