@@ -31,10 +31,10 @@ This repository contains a personal portfolio website for **Sohail Nawaz (AI Arc
 
 | Area | What it includes |
 |---|---|
-| **Hero & Navigation** | Branded hero section with responsive navbar and mobile menu toggle. |
+| **Hero & Navigation** | Centered, image-free executive hero with an animated role switcher, availability pill, dual CTAs, and floating glass tech-stack pills; responsive navbar and mobile menu toggle. |
 | **Projects Showcase** | Project cards with image, description, and technology tags (custom CSS grid layout). |
 | **Skills & About** | Skills/technology overview and a concise professional introduction. |
-| **Contact (Client-side)** | Accessible contact form with inline validation and a mailto-based handoff (no fake backend submission). |
+| **Contact (Client-side)** | Accessible contact form with inline validation and a mailto-based handoff to `sohailmahum8@gmail.com` (no fake backend submission). |
 | **Responsive UI** | Custom CSS responsive rules for desktop, tablet, and mobile screens. |
 | **Quality & CI** | Hygiene checks, linting, TypeScript typecheck, and production build in GitHub Actions. |
 

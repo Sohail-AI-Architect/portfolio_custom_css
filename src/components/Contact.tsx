@@ -57,7 +57,7 @@ const Contact = () => {
       `Name: ${name}\nEmail: ${email}\n\n${message}`
     );
 
-    window.location.href = `mailto:sohailahmed34280@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:sohailmahum8@gmail.com?subject=${subject}&body=${body}`;
     setStatus("success");
     setFeedback(
       "Your email draft was opened in your mail app. This is a client-side demo form (no backend submission)."
@@ -90,7 +90,7 @@ const Contact = () => {
             </div>
             <div className="contact-flex" data-aos="zoom-in-up">
               <AiOutlineMail size={30} aria-hidden="true" />
-              <a href="mailto:sohailahmed34280@gmail.com">sohailahmed34280@gmail.com</a>
+              <a href="mailto:sohailmahum8@gmail.com">sohailmahum8@gmail.com</a>
             </div>
           </div>
 
