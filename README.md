@@ -2,11 +2,11 @@
 
 # Sohail Nawaz - Portfolio (Custom CSS)
 
-**A clean, responsive personal portfolio built with Next.js, TypeScript, and handcrafted custom CSS - showcasing verified AI, MCP, and full-stack projects, skills, and contact information in a fast, production-ready single-page experience.**
+**Explore selected AI, MCP and full-stack work in a responsive portfolio built with custom CSS.**
 
 [![CI](https://github.com/Sohail-AI-Architect/portfolio_custom_css/actions/workflows/ci.yml/badge.svg)](https://github.com/Sohail-AI-Architect/portfolio_custom_css/actions/workflows/ci.yml)
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?logo=vercel&logoColor=white)](https://portfolio-custom-css-topaz-eta.vercel.app/)
-[![Next.js 14](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![Next.js 16.5.3](https://img.shields.io/badge/Next.js-16.5.3-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Custom CSS](https://img.shields.io/badge/Styling-Custom_CSS-1572B6?logo=css3&logoColor=white)](src/app/styles)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f)](LICENSE)
@@ -16,6 +16,12 @@
 </div>
 
 ---
+
+## Try the demo
+
+Follow a featured project from its summary to the running demo, then use the contact section to discuss a similar build. The app requires no provider keys.
+
+[Open the demo](https://portfolio-custom-css-topaz-eta.vercel.app) · [Inspect CI runs](https://github.com/Sohail-AI-Architect/portfolio_custom_css/actions)
 
 ## Overview
 
